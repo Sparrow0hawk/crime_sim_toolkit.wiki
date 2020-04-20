@@ -1,13 +1,13 @@
 **< insert catchey graphic />**
 
-1. What is the crime_sim_toolkit?
-2. What is the crime_sim_toolkit for?
-3. How does the crime_sim_toolkit simulate crime events?
+1. [What is the crime_sim_toolkit?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#what-is-the-crime_sim_toolkit)
+2. [What is the crime_sim_toolkit for?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#what-is-the-crime_sim_toolkit-for)
+3. [How does the crime_sim_toolkit simulate crime events?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#how-does-the-crime_sim_toolkit-simulate-crime-events?)
 4.
 
 ## What is the crime_sim_toolkit?
 
-The crime_sim_toolkit is a python package that originated from a Leeds Institute of Data Analytics project formulated by Dr. Dan Birks at the University of Leeds. It focuses on generating simulations of crime demand, using alternate methodologies, that can then be used as an input into an agent based model of police supply.
+The crime_sim_toolkit is a python package that originated from a joint [Alan Turing Institute](https://www.turing.ac.uk/research/research-projects/agent-based-models-police-resourcing-and-demand) and [Leeds Institute of Data Analytics](https://lida.leeds.ac.uk/research-projects/forecasting-the-future-of-policing/) project formulated by [Dr. Dan Birks](https://essl.leeds.ac.uk/law/staff/261/dr-daniel-birks) at the University of Leeds. It focuses on generating simulations of crime demand, using alternate methodologies, that can then be used as an input into an agent based model of police supply.
 
 ## What is the crime_sim_toolkit for?
 
