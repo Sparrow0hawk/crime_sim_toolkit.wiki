@@ -6,15 +6,20 @@ This page outlines the different methodologies used in the toolkit.
 
 1. [Poisson_sim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#poisson_sim)
 2. [Microsim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#microsim)
-2.1.
-2.2.
-2.3.
-2.4.
-2.5.
+    1. [Abstract](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#microsim#abstract)
+    2. [Practicalities](
+    3. [Initialisation](
+    4. [Generating probabilities](
+    5. [Running the simulation](
+    6. [Expected output]
+    7. [Future work](
+
 
 ## Poisson_sim
 
-The `Poisson_sim` class can be instanstiated as shown below. On instanstiation it will convert the input data into count data and psuedo-randomly apply days or weeks to the data depending on the `timeframe` argument.
+### Abstract
+
+The `Poisson_sim` class can be instantiated as shown below. On instantiation it will convert the input data into count data and pseudo-randomly apply days or weeks to the data depending on the `timeframe` argument.
 
 ```{python}
 import crime_sim_toolkit.poisson_sim as Poisson_sim
@@ -51,8 +56,8 @@ Understanding how police supply responds to changing demand is crucial with ever
 ### Practicalities
 
 When starting out working on this feature it was important to account for some real-world limitations:
-*   Crime data released by the [Police](https://data.police.uk/) does not include victimisation data
-*   Crime data released by the [Police](https://data.police.uk/) is listed into 15 very broad crime types
+*   Crime data released by the [UK Police](https://data.police.uk/) does not include victimisation data
+*   Crime data released by the [UK Police](https://data.police.uk/) is listed into 15 very broad crime types
 *   Police recorded crimes do not account for all crime experienced in the UK
 *   Population data for non-census years is determined using population projections
 
