@@ -1,9 +1,10 @@
+👮 🚓 💻 📈  
 **< insert catchey graphic />**
 
 1. [What is the crime_sim_toolkit?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#what-is-the-crime_sim_toolkit)
 2. [What is the crime_sim_toolkit for?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#what-is-the-crime_sim_toolkit-for)
-3. [How does the crime_sim_toolkit simulate crime events?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#how-does-the-crime_sim_toolkit-simulate-crime-events?)
-4.
+3. [How does the crime_sim_toolkit simulate crime events?](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#how-does-the-crime_sim_toolkit-simulate-crime-events)
+4. [Explore](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#Explore)
 
 ## What is the crime_sim_toolkit?
 
@@ -20,3 +21,11 @@ Currently, the toolkit has two methodologies for simulating crime events in a si
 1. [Poisson_sim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#poisson_sim) - takes historic crime data for a given day/week within a given month for a given geographical location (LSOA/police force area) and randomly samples from a distribution created for those given conditions from historical data. It performs this for an entire years worth of data based on the input data.
 
 2. [Microsim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#microsim) - this works through the Microsimulator class which takes historic police data containing demographic data on the victim as seed data. This data is converted into a transition probability table of the approximate risk of victimisation of an individual of a given demographic class in a given month. A synthetic population created from the [SPENSER project](https://github.com/nismod/ukpopulation) is then loaded into a Microsimulator instance for the chosen year to simulate. The Microsimulator instance then runs a simulation using the transition probabilities and the synthetic population to create a simulation of crime events in that year.
+
+## Explore
+
+Find out more about whats in this wiki.
+
+* [Getting started](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/Getting-started) - installing the toolkit
+* [How it works](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works) - guide to the methodologies of the toolkit
+* 
