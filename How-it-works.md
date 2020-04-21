@@ -6,11 +6,11 @@ This page outlines the different methodologies used in the toolkit.
 
 1. [Poisson_sim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#poisson_sim)
 2. [Microsim](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#microsim)
-2.1
-2.2
-2.3
-2.4
-2.5
+2.1.
+2.2.
+2.3.
+2.4.
+2.5.
 
 ## Poisson_sim
 
