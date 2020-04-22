@@ -60,7 +60,7 @@ When starting out working on this feature it was important to account for some r
 1. Crime data released by the [UK Police](https://data.police.uk/) does not include victimisation data
 2. Crime data released by the [UK Police](https://data.police.uk/) is listed into 15 very broad crime types
 3. Police recorded crimes do not account for all crime experienced in the UK
-4. Population data for non-census years is determined using population projections
+4. Census data on demography is only captured during census years (last census 2011)
 
 We initially looked to address these issues:
 1. Whilst the Microsimulator was built with research projects in mind where investigators have access to Police data containing real victimisation data initial work created dummy demographic data for real police records. This was achieved by taking the synthetic population and calculating the different proportions of demographic subgroups then using those proportions allocating victim characteristics to each crime report randomly using the proportions as the weights for the randomisation. Examples of this are shown in this [notebook](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/master/data_manipulation/microsim_dataGeneration.ipynb) and this [script](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/master/examples/HPC/sge_scripts/util_script.py).
@@ -69,13 +69,18 @@ We initially looked to address these issues:
 
 3. This is a key area of future work. Initially, because of the availability of police recorded crime data the toolkit is biased towards producing results that mimic police recorded data. However, a key element of future work will look at incorporating alternate data sources including the [Crime Survey of England and Wales](https://www.ons.gov.uk/surveys/informationforhouseholdsandindividuals/householdandindividualsurveys/crimesurveyforenglandandwales).
 
-4. The [UKpopulation package](https://github.com/nismod/ukpopulation) allows for the generation of population projections for specific local authorities in the UK. It also outputs synthetic populations with demographic characteristics which were used for population data sources with this class.
+4. The [UKpopulation package](https://github.com/nismod/ukpopulation) allows for the generation of population projections for non-census years for specific local authorities in the UK from census data. These population projections (subsequently refered to as synthetic populations) also contain demographic data for individuals in the population making them ideal data sources for the microsimulation workflow.
 
 ### Initialisation
 
 To get started we need some data! Specifically, we need seed data in the form of crime reports for a given year that contain demographic data (age, sex and ethnicity) and a synthetic population of individuals for the same year. 
 
-As noted in [Practicalities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#practicalities) police recorded crime data is not published with victim data. 
+In this explanatory example we will run through the workflow of using the Microsimulator to simulate crime in the year 2018 in West Yorkshire, using a synthetic population from 2017 and crime data from 2017 as seed data. As noted in [Practicalities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#practicalities) police recorded crime data is not published with victim data so dummy demographic characteristics were added as described above.
+
+To begin we instanstiate an empty Microsimulator object.
+```{python}
+
+```
 
 ### Generating probabilities
 
