@@ -126,10 +126,38 @@ simulation_0.load_future_pop(
 # creating a a new attribute
 simulation_0.future_population
 ```
+Once we have instantiated the `police_data`, `seed_population` and `future_population` attributes for our Microsimulator object we are ready to generate the transition probability table and then begin running a simulation.
 
 ### Generating probabilities
 
+Once we've loaded the data into our Microsimulator object we can now create the transition probability table. The probability table will calculate the approximate risk of an individual of a given demographic group being the victim of a specific crime description on a day in a given month. 
+
+These calculations are performed within the [`generate_probability_table`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L104) function that takes no arguments and acts on the previously assigned object attributes. It operates with the following workflow:
+1. Creates a new DataFrame of counts of Crime_descriptions for each month and demographic grouping from the original `crime_data` attribute.
+2. Creates python dictionary of counts of the number individuals in each specific demographic grouping using the `seed_population` attribute.
+3. Using the python dictionary and the Crime_description counts DataFrame the populations of each specific demographic grouping are mapped onto the Crime_description counts DataFrame.
+4. Working solely now with the Crime_description counts DataFrame the crime counts per month per demographic group is divided by the population of that demographic group to give the rate of a given crime per individual of that demographic group in that month.
+5. This new rate of a given crime per individual of a given demographic group in a given month is then divided by the number of days in that month to calculate the daily rate of a given crime per individual of a given demographic group in a given month.
+6. Finally, the function assigns a DataFrame as the `transition_table` attribute that contains column headers for the Crime_description, the month, number of days in the month, the demographic grouping, the number of crime counts, and the daily rate of a given crime per individual of a given demographic group in a given month.
+
+With the transition probability table created we can now move onto running a simulation.
+
+```{python}
+simulation_0.generate_probability_table()
+
+simulation_0.transition_table.head()
+
+ 	Crime_description               Month    day_in_month demographic_profile crime_counts chance_crime_per_day_demo
+0 	burglary residential 	        2017-01 	31 	1-1-2 	                1 	    0.000597
+1 	shoplifting 	                2017-01 	31 	1-1-2 	                1           0.000597
+2 	criminal damage to a vehicle 	2017-01 	31 	1-10-2 	                1           0.000529
+3 	criminal damage to a dwelling 	2017-01 	31 	1-11-2 	                1           0.000556
+4 	burglary residential 	        2017-01 	31 	1-13-2 	                1           0.000686
+```
+
 ### Running the simulation
+
+
 
 ### Expected output
 
