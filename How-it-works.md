@@ -87,9 +87,9 @@ This creates a Microsimulator object that we can build a model in for a specific
 
 The [`load_data`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L25) function takes a series of arguments: a seed year (integer), a police data directory (string), a seed population data directory (string), spenser demographic columns (list of strings), police demographic columns (list of strings). These are passed to the two other load functions: `load_police_data` and `load_seed_pop` to create two attributes of the Microsimulator object: `seed_population` and `police_data`.
 
-The [`load_police_data`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L41) function takes arguments in the form of a integer for year, a string for a directory and a list of demographic columns. It loads the data file in the given directory as a pandas DataFrame and runs an additional function `create_combined_profiles` on the DataFrame. This combines the demographic columns into a new column of a single hyphen-separated values and assigns the entire new DataFrame as `police_data` attribute to the Microsimulator object.
+The [`load_police_data`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L41) function takes arguments in the form of a integer for year, a string for a directory and a list of demographic columns. It loads the data file in the given directory as a pandas DataFrame and runs an additional function [`create_combined_profiles`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L81) on the DataFrame. This combines the demographic columns into a new column of a single hyphen-separated values and assigns the entire new DataFrame as `police_data` attribute to the Microsimulator object.
 
-The [`load_seed_pop`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L152) function takes arguments in the form of a directory to the seed population (string) and demographic column names (list of strings). It loads this expected .csv datafile into a pandas DataFrame and also runs the `create_combined_profiles` on the DataFrame. This DataFrame is assigned as a `seed_population` attribute of the Microsimulator object.
+The [`load_seed_pop`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L152) function takes arguments in the form of a directory to the seed population (string) and demographic column names (list of strings). It loads this expected .csv datafile into a pandas DataFrame and also runs the [`create_combined_profiles`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L81) on the DataFrame. This DataFrame is assigned as a `seed_population` attribute of the Microsimulator object.
 
 In practise this process looks like this:
 ```{python}
@@ -97,10 +97,10 @@ simulation_0.load_data(
                        # we specify the seed year, this is the year from which crime probabilities are determined
                        seed_year = 2017,
                        # a string to the directory where your police data is 
-                       police_data_dir = 'testing_data/test_microsim/sample_vic_data_WY2017.csv',
+                       police_data_dir = 'data/WY_police_2017.csv',
                        # a string to the directory where the population for the seed year is
                        # this is a synthetic population generated using SPENSER 
-                       seed_pop_dir = 'testing_data/test_microsim/sample_seed_pop.csv',
+                       seed_pop_dir = 'data/sample_seed_pop.csv',
                        # the demographic columns for the seed synthetic population
                        spenser_demographic_cols = ['DC1117EW_C_SEX','DC1117EW_C_AGE','DC2101EW_C_ETHPUK11'],
                        # the columns that correspond to the demographic data in the police data
@@ -112,13 +112,13 @@ simulation_0.seed_population
 simulation_0.police_data
 ```
 
-We also need to load a synthetic population for the year we're aiming to simulate. To do this we use the [`load_future_pop`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L169).
+We also need to load a synthetic population for the year we're aiming to simulate. To do this we use the [`load_future_pop`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L169) function which takes three arguments: a string of the absolute path to the directory containing synthetic populations, an integer value for the year to be selected, a list of strings for the column names of demographic data in the synthetic population file. The function assumes the location of a directory containing synthetic populations produced by the [UKpopulation](https://github.com/nismod/ukpopulation) package that include in their filename a year. Using the passed path argument it will open all synthetic populations files for the given year and combine them into one large pandas DataFrame. This DataFrame is assigned as the `future_population` attribute of the Microsimulator object.
 
-In practise this looks as follows:
+In our practise example, we have a directory `data/SPENSER_data` that contains synthetic populations produced from [UKpopulation](https://github.com/nismod/ukpopulation) package in csv format specifically for the local authorities in West Yorkshire. Loading the future population for 2019 looks as follows:
 ```{python}
 simulation_0.load_future_pop(
                              # the directory to where synthetic populations are
-                             synthetic_population_dir='testing_data/test_microsim/test_future_pop',
+                             synthetic_population_dir='data/SPENSER_data',
                              # which years population the user wishes to load
                              year=2019,
                              # the demographic columns within the dataset
