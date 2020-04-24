@@ -11,6 +11,7 @@ This page outlines the different methodologies used in the toolkit.
     2. [Practicalities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#practicalities)
     3. [Initialisation](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#initialisation)
     4. [Generating probabilities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#generating-probabilities)
+        1. [Notes on multiprocessing](
     5. [Running the simulation](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#running-the-simulation)
     6. [Expected output](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#expected-output)
     7. [Future work](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#future-work)
@@ -157,13 +158,27 @@ simulation_0.transition_table.head()
 
 ### Running the simulation
 
-Now that we have used our loaded data to produce the transition probability table we can now combine that with our future population to simulate a years worth of crime events. In the Microsimulator object we run a simulation using the `run_simulation` function which takes one argument future_population which it expects to be a pandas DataFrame. In practise we should be passing the Microsimulator objects `future_population` attribute we created earlier, this argument passing is included explicitly to aid with the multiprocessing optimisation that is described below. The simulation then runs and once complete returns a pandas DataFrame object that contains the simulations results.
+Now that we have used our loaded data to produce the transition probability table we can now combine that with our future population to simulate a years worth of crime events. In the Microsimulator object we run a simulation using the [`run_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L217) function which takes one argument future_population which it expects to be a pandas DataFrame. In practise we should be passing the Microsimulator objects `future_population` attribute we created earlier, this argument passing is included explicitly to aid with the multiprocessing optimisation that is described below. The simulation then runs and once complete returns a pandas DataFrame object that contains the simulations results.
+
+The [`run_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L217) operates using the following workflow:
+1. It begins at a top level loop for each month in the transition data table, within this loop a subset of the transition table is created for the loop month called `month_trans_table`
+2. We then enter the next for loop that iterates over all the unique Crime_descriptions in the `month_trans_table`. At this stage we create a further subset of the `month_trans_table` specifically for the loop Crime_description called `month_crime` which is then converted into a python dictionary where the keys are the demographic groups and the values correspond to the daily rate of a given crime per individual of a given demographic group in a given month.
+3. Next we enter the third for loop that iterates for each day in the current month. At this stage using the future_population DataFrame passed to the function we apply a lambda function along the demographic_profile column that does the following:
+   1. For each element in the demographic column it maps the demographic profile to the python dictionary of demographic groups and daily risk
+   2. It passes that risk value as a weight for randomly returning 1 (individual was victimised) or 1 minus the risk value as the weight for returning 0 (individual note victimised) in a `np.random.choice` call.
+This creates a boolean array for each individual in the future_population corresponding to whether they were the victim of the given crime on the given day in the given month. The boolean array is used as a mask to extract the victimised individuals from the future_population. This victimised population dataset is used to update values in a results dictionary for individuals IDs, the day, the month and the Crime_description based on the for loop values.
+After all loops are completed the results dictionary is converted into a pandas DataFrame and returned by the function.
+
 
 ```{python}
 simulation_output = simulation_0.run_simulation(future_population = simulation_0.future_population)
 
 simulation_output.head()
 ```
+
+#### Notes on multiprocessing
+
+Space for notes on using [`run_mp_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L287)
 
 ### Expected output
 
