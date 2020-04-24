@@ -157,7 +157,13 @@ simulation_0.transition_table.head()
 
 ### Running the simulation
 
+Now that we have used our loaded data to produce the transition probability table we can now combine that with our future population to simulate a years worth of crime events. In the Microsimulator object we run a simulation using the `run_simulation` function which takes one argument future_population which it expects to be a pandas DataFrame. In practise we should be passing the Microsimulator objects `future_population` attribute we created earlier, this argument passing is included explicitly to aid with the multiprocessing optimisation that is described below. The simulation then runs and once complete returns a pandas DataFrame object that contains the simulations results.
 
+```{python}
+simulation_output = simulation_0.run_simulation(future_population = simulation_0.future_population)
+
+simulation_output.head()
+```
 
 ### Expected output
 
