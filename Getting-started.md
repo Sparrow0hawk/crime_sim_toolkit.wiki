@@ -6,9 +6,9 @@ Read more about how to get the crime_sim_toolkit.
 
 ## Contents
 
-1. [PyPi install](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#pypi-install)
-2. [Setup.py install](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#setup.py-install)
-3. [Colabs examples](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki#google-colab-examples)
+1. [PyPi install](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/Getting-started#pypi-install)
+2. [Setup.py install](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/Getting-started#setup.py-install)
+3. [Colabs examples](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/Getting-started#google-colab-examples)
 
 ## PyPi install
 
@@ -31,9 +31,9 @@ $ python setup.py install --user
 
 Finally, you can also use the toolkit by through [Google Colab](https://colab.research.google.com/) by using some of our example notebooks.
 
-[Microsimulator example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/develop/examples/crime_sim_Microsimulator_example.ipynb)
+[Microsimulator example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/master/examples/crime_sim_Microsimulator_example.ipynb)
 
-[Poisson_sim example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/develop/examples/crime_sim_poisson_example.ipynb)
+[Poisson_sim example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/master/examples/crime_sim_poisson_example.ipynb)
 
-[Poisson_sim using aggregate function example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/develop/examples/crime_sim_poisson_agg_example.ipynb)
+[Poisson_sim using aggregate function example](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/master/examples/crime_sim_poisson_agg_example.ipynb)
 
