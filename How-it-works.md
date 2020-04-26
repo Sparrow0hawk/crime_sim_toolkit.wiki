@@ -201,3 +201,12 @@ simulation_output.head()
 ```
 
 ### Future work
+
+Release v1.5.0 of the crime_sim_toolkit is the first release of this Microsimulator module and so there is still lots left to do and improve with regard to this approach to generating crime data.
+
+Here is an approximate list of initial considerations for future work:
+* Implementing a function to encode more specific individual risk of victimisation that tracks over time
+* Increasing the sophistication of how risk is calculated
+    * accounting for repeat victimisation
+    * adding in spatial element, crime data exists at a perturbed spatial dimension as does the population data. The current transition probability calculation disregards geography and calculates probabilities for the entire police force area. An expanded transition probability table could be created calculating approximate risk of victimisation of a given demographic group in a given month in a given geography. N.b. this will need to be reconciled with the fact the locations of crimes does not correspond to the location where individuals live
+    * taking into account more historic data in the transition probability table calculation. The current model only uses a single years worth of data leading to it overfitting simulations based on that years data
