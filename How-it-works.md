@@ -11,8 +11,8 @@ This page outlines the different methodologies used in the toolkit.
     2. [Practicalities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#practicalities)
     3. [Initialisation](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#initialisation)
     4. [Generating probabilities](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#generating-probabilities)
-        1. [Notes on multiprocessing](
     5. [Running the simulation](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#running-the-simulation)
+        1. [Notes on multiprocessing](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#notes-on-multiprocessing)
     6. [Expected output](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#expected-output)
     7. [Future work](https://github.com/Sparrow0hawk/crime_sim_toolkit/wiki/How-it-works#future-work)
 
