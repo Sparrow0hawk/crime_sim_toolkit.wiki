@@ -166,20 +166,38 @@ The [`run_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fd
 3. Next we enter the third for loop that iterates for each day in the current month. At this stage using the future_population DataFrame passed to the function we apply a lambda function along the demographic_profile column that does the following:
    1. For each element in the demographic column it maps the demographic profile to the python dictionary of demographic groups and daily risk
    2. It passes that risk value as a weight for randomly returning 1 (individual was victimised) or 1 minus the risk value as the weight for returning 0 (individual note victimised) in a `np.random.choice` call.
-This creates a boolean array for each individual in the future_population corresponding to whether they were the victim of the given crime on the given day in the given month. The boolean array is used as a mask to extract the victimised individuals from the future_population. This victimised population dataset is used to update values in a results dictionary for individuals IDs, the day, the month and the Crime_description based on the for loop values.
-After all loops are completed the results dictionary is converted into a pandas DataFrame and returned by the function.
+This creates a boolean array for each individual in the future_population corresponding to whether they were the victim of the given crime on the given day in the given month. The boolean array is used as a mask to extract the victimised individuals from the future_population. This victimised population dataset is used to update values in a results dictionary for victimised individual's IDs, the day, the month and the Crime_description based on the for loop values.
 
+After all loops are completed the results dictionary is converted into a pandas DataFrame and returned by the function.
 
 ```{python}
 simulation_output = simulation_0.run_simulation(future_population = simulation_0.future_population)
 
-simulation_output.head()
 ```
+
+The nature of this process means that for real populations of many millions of people this function can run for an incredibly long time. A serious future project would be to look for alternate implementations of this algorithm to try and improve the runtime speed. To improve the performance of this function, an implementation of this function was produced that utilised the [`multiprocessing`](https://docs.python.org/3/library/multiprocessing.html) Python library, which is described in the following subsection.
 
 #### Notes on multiprocessing
 
-Space for notes on using [`run_mp_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L287)
+Given this implementation of the simulation relies solely on the transition probability table and does not rely on any fresh data produced over the course of the simulation run (n.b. which is a key draw back to our model, given evidence around increased likelihood of repeat victimisation after a crime event [Farrell and Pease 2001](https://www.academia.edu/download/40920798/Farrell_and_Pease_Eds_2001_Repeat_Victimization.pdf) and [Johnson et al 2007](https://link.springer.com/article/10.1007/s10940-007-9025-3)) it was possible to develop a multiprocessing implementation of the [`run_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L217) method. This simply involved chunking the future_population DataFrame into equal sized section corresponding to the number of CPU cores available and running a simulation on each of those chunks on each core. The results of each of these simulation runs could then be concatenated back together once each process has completed to provide the final results DataFrame.
+
+This process is coded into the [`run_mp_simulation`](https://github.com/Sparrow0hawk/crime_sim_toolkit/blob/fdc118db52536fc2df90a0d84220bd611564098e/crime_sim_toolkit/microsim.py#L287) function that takes no arguments and by default uses the total available number of CPU cores.
+
+>To put this function into context, when running a simulation using historic crime data from West Yorkshire for 2017 to create the transition probability table for the 2018 population of West Yorkshire (approximately 2.3 million individuals) the simulation, running on a single node (40 cores) of the University of Leeds ARC4 High performance computer cluster, ran for 15250s (or 4 hours and 14 minutes).
 
 ### Expected output
+
+The expected output of a simulation run is a pandas DataFrame. It should contain four columns: Month, Day, Person and crime as shown below.
+
+```{python}
+simulation_output.head()
+
+        Month 	Day 	Person 	crime
+0 	01 	2 	246575 	burglary residential
+1 	01 	2 	280540 	burglary residential
+2 	01 	3 	375253 	burglary residential
+3 	01 	4 	353483 	burglary residential
+4 	01 	5 	314092 	burglary residential
+```
 
 ### Future work
